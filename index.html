@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102a21"><title>O Grande Jogo de Natal – Família 2026</title>
+<style>
+:root{--green:#12382b;--green2:#1d503c;--red:#a92832;--gold:#e8c879;--cream:#fff8e9;--ink:#17231d}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% 0,#276046,var(--green) 55%,#091c16);color:var(--cream);font-family:Georgia,'Times New Roman',serif;min-height:100vh}
+header{text-align:center;padding:24px 16px 12px} .kicker{letter-spacing:.28em;color:var(--gold);font:700 .72rem Arial;text-transform:uppercase}
+h1{font-size:clamp(2rem,6vw,4.7rem);line-height:1.04;margin:10px auto;color:#fff4d8;text-shadow:0 3px 0 #7b2228;max-width:1000px}
+.subtitle{color:#f3dba7;font:1rem Arial}.ornaments{color:var(--gold);letter-spacing:.5em;font-size:1.25rem}
+main{width:min(1120px,94vw);margin:0 auto 50px}.panel{background:rgba(255,248,233,.97);color:var(--ink);border:2px solid var(--gold);border-radius:20px;padding:clamp(16px,3vw,30px);box-shadow:0 15px 40px #0005;margin:16px 0}
+h2{margin:0 0 16px;color:var(--green);font-size:clamp(1.3rem,3vw,2rem)}h3{margin:0 0 8px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.team{background:#f4ead5;border:1px solid #dbc99e;padding:14px;border-radius:14px;text-align:center}.team input{width:100%;border:0;border-bottom:1px solid #bca978;background:transparent;text-align:center;font:bold 1.1rem Arial;color:var(--green);padding:8px}.score{font:bold 2.4rem Arial;color:var(--red);margin:5px}
+button{border:0;border-radius:999px;padding:12px 18px;font:bold .96rem Arial;cursor:pointer;background:var(--green);color:white;transition:.15s}button:hover{filter:brightness(1.15);transform:translateY(-1px)}button:disabled{opacity:.4;cursor:not-allowed;transform:none}.small{padding:7px 12px;font-size:.85rem}.gold{background:#d6ad53;color:#231c0e}.red{background:var(--red)}.light{background:#e8dec8;color:var(--green)}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.setup{display:flex;flex-wrap:wrap;align-items:end;gap:12px}.field{display:grid;gap:5px;font: .9rem Arial}.field select,.field input{padding:10px;border:1px solid #cbb98e;border-radius:9px;font:1rem Arial}
+.game{display:grid;grid-template-columns:1fr 280px;gap:16px}.stage{text-align:center;display:flex;flex-direction:column;justify-content:center;min-height:330px;background:#fff9ed;border-radius:16px;padding:22px;border:1px solid #dfcfaa}
+.category{font:bold .9rem Arial;letter-spacing:.22em;color:var(--red);text-transform:uppercase}.question{font-size:clamp(1.6rem,4vw,3rem);line-height:1.18;color:var(--green);margin:22px 0}.hint{font:1rem Arial;color:#756b58}
+.timer{font:bold clamp(2.6rem,6vw,4.3rem) Arial;color:var(--red);font-variant-numeric:tabular-nums}.timer.warning{color:#b06b16}.turn{font:700 .95rem Arial;color:#756b58}.side{display:flex;flex-direction:column;gap:12px}.side .panel{margin:0;text-align:center}.side p{font: .9rem Arial;color:#665d4d}
+#answer{margin-top:12px;font:bold 1.1rem Arial;color:var(--green);background:#efe5cf;border-radius:10px;padding:12px}
+.hidden{display:none!important}.footer{text-align:center;color:#ecd9a8;font: .8rem Arial;padding:16px}.confetti{font-size:1.4rem}
+@media(max-width:720px){.grid{grid-template-columns:1fr}.game{grid-template-columns:1fr}.side{display:grid;grid-template-columns:1fr 1fr}.side .panel:first-child{grid-column:1/-1}.stage{min-height:260px}}
+@media(min-width:1000px){body.tv header{padding-top:36px}body.tv .panel{padding:34px}body.tv .question{font-size:3.4rem}body.tv .stage{min-height:470px}}
+</style></head>
+<body>
+<header><div class="ornaments">✦ ❄ ✦</div><div class="kicker">Especial de Natal · 2026</div><h1>O Grande Jogo de Natal<br>— Família 2026 —</h1><div class="subtitle">Uma noite, três equipas e muitas gargalhadas!</div></header>
+<main>
+<section class="panel"><h2>🎄 As equipas</h2><div class="grid" id="teams">
+<div class="team"><input aria-label="Nome da equipa 1" value="Duendes"><div class="score" id="score0">0</div><button class="small" onclick="changeScore(0,1)">+ 1 ponto</button> <button class="small light" onclick="changeScore(0,-1)">−</button></div>
+<div class="team"><input aria-label="Nome da equipa 2" value="Renas"><div class="score" id="score1">0</div><button class="small" onclick="changeScore(1,1)">+ 1 ponto</button> <button class="small light" onclick="changeScore(1,-1)">−</button></div>
+<div class="team"><input aria-label="Nome da equipa 3" value="Estrelas"><div class="score" id="score2">0</div><button class="small" onclick="changeScore(2,1)">+ 1 ponto</button> <button class="small light" onclick="changeScore(2,-1)">−</button></div>
+</div><div class="actions"><button class="light" onclick="resetScores()">Repor pontuações</button><button class="light" onclick="toggleTV()">⛶ Ecrã de televisão</button></div></section>
+<section class="panel"><h2>🎲 Preparar a ronda</h2><div class="setup">
+<label class="field">Equipa a jogar<select id="teamSelect"><option value="0">Duendes</option><option value="1">Renas</option><option value="2">Estrelas</option></select></label>
+<label class="field">Categoria<select id="categorySelect"><option value="aleatoria">Surpresa (aleatória)</option><option value="Natal">Quiz de Natal</option><option value="Cultura geral">Cultura geral</option><option value="Mímica">Mímica</option><option value="Música">Música</option><option value="Desafio">Desafio</option><option value="Família">Família</option></select></label>
+<button class="gold" onclick="nextCard()">Sortear desafio</button>
+</div></section>
+<section class="panel"><div class="game">
+<div class="stage"><div class="turn" id="turn">À espera da primeira ronda</div><div class="category" id="category">FELIZ NATAL</div><div class="question" id="question">Carrega em “Sortear desafio” para começar!</div><div class="hint" id="hint">Cada resposta ou desafio concluído vale 1 ponto.</div><div id="answer" class="hidden"></div></div>
+<div class="side"><div class="panel"><div class="timer" id="timer">30</div><div class="hint">SEGUNDOS</div><div class="actions" style="justify-content:center"><button onclick="startTimer()">▶ Iniciar</button><button class="light" onclick="pauseTimer()">Ⅱ Pausar</button><button class="light" onclick="resetTimer()">↺ Repor</button></div></div>
+<div class="panel"><h3>🏆 Resultado</h3><p>Resposta certa ou desafio cumprido?</p><button class="gold" onclick="awardPoint()">Atribuir 1 ponto</button><p style="font-size:.75rem">A pontuação também pode ser ajustada acima.</p></div></div>
+</div><div class="actions"><button class="light" onclick="revealAnswer()">Mostrar resposta</button><button class="red" onclick="nextCard()">Próximo desafio →</button></div></section>
+<div class="footer"><div class="confetti">✦ ❄ ✦ 🎁 ✦ ❄ ✦</div>Que vença a equipa mais divertida! · Família 2026</div>
+</main>
+<script>
+const cards=[
+["Natal","Em que dia se celebra o Natal?","25 de dezembro."],
+["Natal","Como se chama a rena de nariz vermelho?","Rudolph (Rodolfo)."],
+["Natal","Que personagem deixa presentes na noite de Natal?","Pai Natal."],
+["Natal","Em que cidade nasceu Jesus, segundo a tradição cristã?","Belém."],
+["Natal","Que objeto brilhante se coloca habitualmente no topo da árvore?","Uma estrela (ou um anjo)."],
+["Natal","Qual é a bebida quente tradicional feita com chocolate?","Chocolate quente."],
+["Natal","Que plantas se associam tradicionalmente aos beijos de Natal?","Visco (mistletoe)."],
+["Natal","Em que estação do ano acontece o Natal em Portugal?","Inverno."],
+["Cultura geral","Qual é a capital de França?","Paris."],
+["Cultura geral","Quantos lados tem um hexágono?","Seis."],
+["Cultura geral","Qual é o maior oceano da Terra?","Oceano Pacífico."],
+["Cultura geral","Que planeta é conhecido como Planeta Vermelho?","Marte."],
+["Cultura geral","Quantas cores tem o arco-íris, na divisão tradicional?","Sete."],
+["Cultura geral","Qual é o animal terrestre mais alto?","A girafa."],
+["Cultura geral","Em que continente fica Portugal?","Europa."],
+["Cultura geral","Qual é o idioma oficial do Brasil?","Português."],
+["Cultura geral","Quantos minutos tem uma hora?","60 minutos."],
+["Cultura geral","Qual é o nome do satélite natural da Terra?","A Lua."],
+["Mímica","MÍMICA","Escolhe livremente algo para representar sem falar. A equipa tem 30 segundos para adivinhar!"],
+["Música","Canta uma música que tenha a palavra “amor”. A equipa tem de adivinhar o título.","Vale 1 ponto se a equipa adivinhar."],
+["Música","Assobia ou cantarola uma canção de Natal sem dizer palavras.","Vale 1 ponto se a equipa adivinhar."],
+["Música","Canta o refrão de uma música conhecida como se fosses um cantor de ópera.","A equipa tem de identificar a música."],
+["Desafio","Faz uma pose de rena e mantém-na durante 10 segundos.","Desafio cumprido!"],
+["Desafio","Diz cinco coisas que associamos ao Natal em 10 segundos.","Árvore, presentes, Pai Natal, luzes, presépio…"],
+["Desafio","Equilibra uma colher na mão durante 10 segundos.","Sem deixar cair!"],
+["Desafio","Dá os parabéns de Natal como se fosses um apresentador de televisão.","O grupo decide se cumpriste."],
+["Desafio","Faz uma dança de Natal durante 15 segundos.","Toda a gente pode acompanhar!"],
+["Família","Quem da família é mais provável adormecer depois da sobremesa?","Resposta por votação da família."],
+["Família","Quem conta sempre a mesma história nas festas?","Resposta por votação da família."],
+["Família","Qual foi um momento engraçado vivido em família este ano?","Resposta livre; o grupo valida."],
+["Família","Quem é mais provável começar a cantar à mesa?","Resposta por votação da família."],
+["Família","Diz uma qualidade da pessoa que está à tua direita.","Resposta válida quando for dita em voz alta."]
+];
+let current=null,remaining=30,interval=null,awarded=false;
+function names(){return [...document.querySelectorAll('#teams input')].map(x=>x.value.trim()||'Equipa')}
+function updateNames(){const n=names();const sel=document.getElementById('teamSelect');[...sel.options].forEach((o,i)=>o.textContent=n[i]);}
+document.querySelectorAll('#teams input').forEach(x=>x.addEventListener('input',updateNames));
+function changeScore(i,d){const el=document.getElementById('score'+i);el.textContent=Math.max(0,+el.textContent+d)}
+function resetScores(){if(confirm('Queres mesmo repor as três pontuações?'))[0,1,2].forEach(i=>document.getElementById('score'+i).textContent='0')}
+function nextCard(){pauseTimer();remaining=30;renderTimer();let cat=document.getElementById('categorySelect').value;let pool=cards.filter(c=>cat==='aleatoria'||c[0]===cat);current=pool[Math.floor(Math.random()*pool.length)];const team=+document.getElementById('teamSelect').value;document.getElementById('turn').textContent='VEZ DA EQUIPA '+names()[team].toUpperCase();document.getElementById('category').textContent=current[0];document.getElementById('question').textContent=current[1];document.getElementById('hint').textContent=current[0]==='Mímica'?'Sem falar! A equipa tem 30 segundos para adivinhar.':'Tens 30 segundos para responder ou cumprir o desafio.';document.getElementById('answer').classList.add('hidden');document.getElementById('answer').textContent='';awarded=false}
+function revealAnswer(){if(!current)return;const a=document.getElementById('answer');a.textContent=current[2];a.classList.remove('hidden')}
+function awardPoint(){if(!current){alert('Primeiro sorteia um desafio.');return}if(awarded){alert('Este desafio já teve o seu ponto atribuído.');return}const i=+document.getElementById('teamSelect').value;changeScore(i,1);awarded=true;document.getElementById('hint').textContent='⭐ 1 ponto atribuído a '+names()[i]+'!'}
+function renderTimer(){const e=document.getElementById('timer');e.textContent=remaining;e.classList.toggle('warning',remaining<=10)}
+function startTimer(){if(interval)return;if(remaining<=0)remaining=30;interval=setInterval(()=>{remaining--;renderTimer();if(remaining<=0){pauseTimer();document.getElementById('hint').textContent='⏰ Tempo esgotado!'}},1000)}
+function pauseTimer(){if(interval){clearInterval(interval);interval=null}}
+function resetTimer(){pauseTimer();remaining=30;renderTimer()}
+function toggleTV(){document.body.classList.toggle('tv');if(!document.fullscreenElement){document.documentElement.requestFullscreen?.().catch(()=>{})}else{document.exitFullscreen?.()}}
+updateNames();renderTimer();
+</script></body></html>
